@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Heat Index Calculator</title>
+  <style>
+    body { font-family: sans-serif; }
+    input { margin: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Heat Index Calculator</h1>
+  <label for="temperature">Temperature (°C):</label>
+  <input type="number" id="temperature"><br>
+  <label for="humidity">Humidity (%):</label>
+  <input type="number" id="humidity"><br>
+  <button onclick="calculate()">Calculate</button>
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      const temperature = parseFloat(document.getElementById("temperature").value);
+      const humidity = parseFloat(document.getElementById("humidity").value);
+      const heatIndex = temperature + 0.5555 * (6.112 * 10 ** ((7.5 * temperature) / (237.7 + temperature)) * (humidity / 100) - 10);
+      document.getElementById("result").textContent = "Heat index: " + heatIndex;
+    }
+  </script>
+</body>
+</html>
